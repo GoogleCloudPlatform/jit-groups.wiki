@@ -2,6 +2,7 @@
 
 **How-to guides**
 
+* [Set up a development environment](Development)
 
 **Reference**
 
