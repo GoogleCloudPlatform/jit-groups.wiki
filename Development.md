@@ -1,4 +1,4 @@
-JIT Access is a standalone Java application that's based on Quarkus and designed to run in the
+JIT Access is a standalone Java application that's based on [Quarkus](https://quarkus.io/) and designed to run in the
 [App Engine Java 11 Standard Environment](https://cloud.google.com/appengine/docs/standard/java11).
 
 ## Prerequisites
@@ -10,10 +10,7 @@ To build and run the application locally, you need:
 
 Make sure both `java` and `mvn` are available in your `PATH`.
 
-
-## Preparing a Google Cloud development project
-
-Follow the instructions in [Manage just-in-time privileged access to projects](https://cloud.google.com/architecture/manage-just-in-time-privileged-access-to-project) to prepare a Google Cloud  project.
+You also need a Google Cloud development project. Follow the instructions in [Manage just-in-time privileged access to projects](https://cloud.google.com/architecture/manage-just-in-time-privileged-access-to-project) to prepare a project.
 
 
 ## Run locally
@@ -48,7 +45,7 @@ To introspect HTTPS traffic using tools like Fiddler, use the following addition
 
 Replace the following:
 
-* `JKS_PATH: Path to the keystore that contains the CA certificate of the introspection tool
+* `JKS_PATH`: Path to the keystore that contains the CA certificate of the introspection tool
 * `JKS_PASSWORD`: Password of the keystore (typically, `changeit`)
 
 
