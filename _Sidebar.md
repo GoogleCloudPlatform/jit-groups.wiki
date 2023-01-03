@@ -3,6 +3,6 @@
 **How-to guides**
 
 
-
 **Reference**
 
+* [Configuration](Configuration)
