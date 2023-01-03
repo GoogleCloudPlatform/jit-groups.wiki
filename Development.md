@@ -1,5 +1,3 @@
-# Development
-
 JIT Access is a standalone Java application that's based on Quarkus and designed to run in the
 [App Engine Java 11 Standard Environment](https://cloud.google.com/appengine/docs/standard/java11).
 
