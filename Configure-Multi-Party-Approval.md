@@ -3,21 +3,34 @@ This article describes how you can configure the Just-in-Time Access application
 
 Multi-party approval requires additional configuration and is disabled by default.
 
-
 ## Grant the Just-in-Time Access application permission to sign tokens
 
-Grant the **Service Account Token Creator** role (`roles/iam.serviceAccountTokenCreator`)
-to the application's service account. This role lets the Just-In-Time Access application use 
-the service account to sign and verify activation tokens.
- 
-```
-APPENGINE_VERSION=$(gcloud app versions list --service default --hide-no-traffic --format "value(version.id)")
-SERVICE_ACCOUNT=$(gcloud app versions describe $APPENGINE_VERSION --service default --format "value(serviceAccount)")
+1.  Set an environment variable to contain your project ID:
 
-gcloud iam service-accounts add-iam-policy-binding $SERVICE_ACCOUNT \
-    --member "serviceAccount:$SERVICE_ACCOUNT" \
-    --role "roles/iam.serviceAccountTokenCreator"
-```
+    ```
+    gcloud config set project PROJECT_ID
+    ```
+
+    Replace `PROJECT_ID` with the ID of your project.
+
+1.  Enable the IAM Credentials API:
+
+    ```
+    gcloud services enable iamcredentials.googleapis.com
+    ```
+    
+1.  Grant the **Service Account Token Creator** role (`roles/iam.serviceAccountTokenCreator`)
+    to the application's service account. This role lets the Just-In-Time Access application use 
+    the service account to sign and verify activation tokens.
+     
+    ```
+    APPENGINE_VERSION=$(gcloud app versions list --service default --hide-no-traffic --format "value(version.id)")
+    SERVICE_ACCOUNT=$(gcloud app versions describe $APPENGINE_VERSION --service default --format "value(serviceAccount)")
+
+    gcloud iam service-accounts add-iam-policy-binding $SERVICE_ACCOUNT \
+        --member "serviceAccount:$SERVICE_ACCOUNT" \
+        --role "roles/iam.serviceAccountTokenCreator"
+    ```
 
 ## Configure SMTP
 
