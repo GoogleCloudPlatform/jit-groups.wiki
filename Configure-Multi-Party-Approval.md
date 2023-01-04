@@ -25,6 +25,8 @@ The Just-In-Time Access application notifies users about multi-party approval re
 To send email, the application needs access to an SMTP mail server. You can use Google Workspace,
 your corporate email server, or any other SMTP server for this purpose.
 
+### Obtain SMTP credentials
+
 <details>
 <summary><b>Google Workspace</b></summary>
 
@@ -38,15 +40,18 @@ To create a new user account in Google Workspace, do the following:
 1.  Open the [Google Workspace Admin Console](https://admin.google.com/) and sign in as a super-admin user.
 2.  In the menu, go to **Directory > Users** and click **Add new user** to create a user.
 3.  Provide an appropriate name and email address such as the following:
-    1. **First Name**: a name such as `JIT Access`
-    2. **Last Name**: a name such as `Notifications`
-    3. **Primary email**: an email address such as `jitaccess-notifications`
+
+    * **First Name**: a name such as `JIT Access`
+    * **Last Name**: a name such as `Notifications`
+    * **Primary email**: an email address such as `jitaccess-notifications`
 
 4.  Click **Manage user's password, organizational unit, and profile photo** and configure the following settings:
-    4. **Password**: Select **Create password** and set a password.
-    5. **Ask for a password change at the next sign-in**: **Disabled**.
+
+    * **Password**: Select **Create password** and set a password
+    * **Ask for a password change at the next sign-in**: **Disabled**
+
 5.  Click **Add new user**.
-1.  Click **Done**.
+6.  Click **Done**.
 
 Now create an [app password](https://support.google.com/accounts/answer/185833?hl=en) for the new user account:
 
@@ -58,15 +63,17 @@ Now create an [app password](https://support.google.com/accounts/answer/185833?h
     :pencil2: **Note**: The **App passwords** link isn't shown if you haven't turned on 2-step verification yet.
     
 5.  On the **App passwords** page, use the following settings:
-    1. **Select app**: Select **Mail **
-    2. **Select device**: **Select **Other** and enter a name such as `JIT Access`
+    1. **Select app**: Select **Mail**
+    2. **Select device**: Select **Other** and enter a name such as `JIT Access`
 6.  Click **Generate**.
 
     Take note of the generated app password, because you need it later.
 
 </details>
 
-Update the configuration of the Just-in-Time Access application:
+### Update the configuration
+
+You now update the configuration of the Just-in-Time Access application:
 
 1.  Download the configuration file that you used previously to deploy the application and save it to a file app.yaml:
 
@@ -99,17 +106,17 @@ Update the configuration of the Just-in-Time Access application:
     <summary><b>Other email provider</b></summary>
 
     ```
-        SMTP_HOST: SERVER
+        SMTP_HOST: server
         SMTP_SENDER_ADDRESS: email_address
         SMTP_USERNAME: email_address
-        SMTP_PASSWORD: PASSWORD
+        SMTP_PASSWORD: password
     ```
 
     Replace the following:
 
     *   `server`: the server name to use for SMTP
     *   `email_address`: the email address of the Google Workspace user that you created previously, 
-        for example `[jitaccess-notifications@example.org](mailto:jitaccess-notifications@example.org)`
+        for example `jitaccess-notifications@example.org`
     *   `password`: the password for SMTP authentication
 
     For additional configuration options, see [Configuration](https://github.com/GoogleCloudPlatform/jit-access/wiki/Configuration).
