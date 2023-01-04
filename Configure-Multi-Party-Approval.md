@@ -22,8 +22,8 @@ gcloud iam service-accounts add-iam-policy-binding $SERVICE_ACCOUNT \
 ## Configure SMTP
 
 The Just-In-Time Access application notifies users about multi-party approval requests by email. 
-To send email, the application needs access to an SMTP mail server. You can use your corporate 
-email server for this purpose, or you can use a provider such as SendGrid or MailGun for this purpose.
+To send email, the application needs access to an SMTP mail server. You can use Google Workspace,
+your corporate email server, or any other SMTP server for this purpose.
 
 <details>
 <summary><b>Google Workspace</b></summary>
