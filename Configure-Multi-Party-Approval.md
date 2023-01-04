@@ -49,7 +49,6 @@ dedicated Google Workspace user account.
 
 To create a new user account in Google Workspace, do the following:
 
-
 1.  Open the [Google Workspace Admin Console](https://admin.google.com/) and sign in as a super-admin user.
 1.  In the menu, go to **Directory > Users** and click **Add new user** to create a user.
 1.  Provide an appropriate name and email address such as the following:
@@ -83,6 +82,29 @@ Now create an [app password](https://support.google.com/accounts/answer/185833?h
     Take note of the generated app password, because you need it later.
 
 </details>
+
+<details>
+<summary><b>Microsoft 365</b></summary>
+
+You can let the Just-In-Time Access application send email through Microsoft 365 by
+[using an Office 365 mailbox and SMTP AUTH](https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/how-to-set-up-a-multifunction-device-or-application-to-send-email-using-microsoft-365-or-office-365#option-1-authenticate-your-device-or-application-directly-with-a-microsoft-365-or-office-365-mailbox-and-send-mail-using-smtp-auth-client-submission).
+
+1.  Open the [Admin Center](https://admin.microsoft.com/).
+1.  Go to **Users > Active users** and [add a new user](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/add-users?view=o365-worldwide#add-users-one-at-a-time-in-the-dashboard-view).
+    Provide an appropriate name and email address such as the following:
+
+    * **First Name**: a name such as `JIT Access`
+    * **Last Name**: a name such as `Notifications`
+    * **Primary email**: an email address such as `jitaccess-notifications`
+
+    Take note of the user's password, because you need it later.
+    
+1.  [Enable SMTP AUTH](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission#enable-smtp-auth-for-specific-mailboxes)
+    for the new user.
+
+
+</details>
+
 
 ### Redeploy the application
 
@@ -121,6 +143,24 @@ You now update the configuration and redeploy the Just-in-Time Access applicatio
     *   `email_address`: the email address of the Google Workspace user that you created previously, for example `jitaccess-notifications@example.org`
     *   `app_password`: the app password that you created previously
 
+    </details>
+
+    <details>
+    <summary><b>Microsoft 365</b></summary>
+
+    ```
+        SMTP_HOST: smtp.office365.com
+        SMTP_SENDER_ADDRESS: email_address
+        SMTP_USERNAME: email_address
+        SMTP_PASSWORD: password
+    ```
+
+    Replace the following:
+
+    *   `server`: the server name to use for SMTP
+    *   `email_address`: the email address of the Microsoft 365 user that you created previously, 
+        for example `jitaccess-notifications@example.org`
+    *   `password`: the password of the Microsoft 365 user
     </details>
 
     <details>
