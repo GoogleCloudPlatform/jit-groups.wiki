@@ -38,42 +38,50 @@ To create a new user account in Google Workspace, do the following:
 
 
 1.  Open the [Google Workspace Admin Console](https://admin.google.com/) and sign in as a super-admin user.
-2.  In the menu, go to **Directory > Users** and click **Add new user** to create a user.
-3.  Provide an appropriate name and email address such as the following:
+1.  In the menu, go to **Directory > Users** and click **Add new user** to create a user.
+1.  Provide an appropriate name and email address such as the following:
 
     * **First Name**: a name such as `JIT Access`
     * **Last Name**: a name such as `Notifications`
     * **Primary email**: an email address such as `jitaccess-notifications`
 
-4.  Click **Manage user's password, organizational unit, and profile photo** and configure the following settings:
+1.  Click **Manage user's password, organizational unit, and profile photo** and configure the following settings:
 
     * **Password**: Select **Create password** and set a password
     * **Ask for a password change at the next sign-in**: **Disabled**
 
-5.  Click **Add new user**.
-6.  Click **Done**.
+1.  Click **Add new user**.
+1.  Click **Done**.
 
 Now create an [app password](https://support.google.com/accounts/answer/185833?hl=en) for the new user account:
 
 1.  Open an incognito browser window and go to [Google Accounts](https://accounts.google.com/).
-2.  Sign in with the new user account that you created.
-3.  Go to **Security > Signing in to Google > 2-step verification** and follow the steps to [turn on 2-step verification](https://support.google.com/accounts/answer/185839).
-4.  Go to **Security > Signing in to Google > App passwords**
+1.  Sign in with the new user account that you created.
+1.  Go to **Security > Signing in to Google > 2-step verification** and follow the steps to [turn on 2-step verification](https://support.google.com/accounts/answer/185839).
+1.  Go to **Security > Signing in to Google > App passwords**
 
     :pencil2: **Note**: The **App passwords** link isn't shown if you haven't turned on 2-step verification yet.
     
-5.  On the **App passwords** page, use the following settings:
+1.  On the **App passwords** page, use the following settings:
     1. **Select app**: Select **Mail**
-    2. **Select device**: Select **Other** and enter a name such as `JIT Access`
-6.  Click **Generate**.
+    1. **Select device**: Select **Other** and enter a name such as `JIT Access`
+1.  Click **Generate**.
 
     Take note of the generated app password, because you need it later.
 
 </details>
 
-### Update the configuration
+### Redeploy the application
 
-You now update the configuration of the Just-in-Time Access application:
+You now update the configuration and redeploy the Just-in-Time Access application:
+
+1.  Clone the GitHub repository and switch to the `latest` branch:
+
+    ```
+    git clone https://github.com/GoogleCloudPlatform/jit-access.git
+    cd jit-access/sources
+    git checkout latest
+    ```
 
 1.  Download the configuration file that you used previously to deploy the application and save it to a file app.yaml:
 
