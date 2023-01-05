@@ -1,5 +1,6 @@
 
-This article describes how you can configure the Just-in-Time Access application to support multi-party approval.
+This article describes how you can configure the Just-in-Time Access application to support 
+[multi-party approval](Multi-Party-Approval).
 
 Multi-party approval requires additional configuration and is disabled by default.
 
