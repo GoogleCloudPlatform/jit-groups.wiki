@@ -114,6 +114,17 @@ The Just-In-Time Access application supports the following environment variables
   </tr>
   <tr>
     <td>
+        <code>ACTIVATION_REQUEST_MAX_REVIEWERS</code>
+    </td>
+    <td>
+        <p>Maximum number of peers that users can select as reviewer.</p>
+    </td>
+    <td>Required for MPA</td>
+    <td><code>10</code></td>
+    <td>1.4</td>
+  </tr>
+  <tr>
+    <td>
         <code>NOTIFICATION_TIMEZONE</code>
     </td>
     <td>
