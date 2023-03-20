@@ -6,6 +6,12 @@ Multi-party approval requires additional configuration and is disabled by defaul
 
 ## Grant the Just-in-Time Access application permission to sign tokens
 
+The Just-in-Time Access application uses activation tokens to pass information about approval requests between parties.
+To protect against tampering, the application signs activation tokens using the Google-managed
+service account key of its service account.
+
+To let the application sign tokens using its service account, do the following:
+
 1.  Set an environment variable to contain your project ID:
 
     ```
@@ -106,6 +112,40 @@ You can let the Just-In-Time Access application send email through Microsoft 365
 
 </details>
 
+### Create a secret
+
+You now create a secret in [Secrets Manager](https://cloud.google.com/secret-manager/docs) to store the SMTP password:
+
+1.  Create a new secret:
+
+    ```
+    gcloud secrets create jitaccess-smtp --replication-policy="automatic"
+    ```
+    
+1.  Create a secret version and save the SMTP password:
+
+    ```
+    echo PASSWORD | gcloud secrets versions add jitaccess-smtp --data-file=-
+    ```
+    
+    Replace `PASSWORD` with the password that you obtained in the previous step.
+
+1.  Grant the **Secret Accessor** role (`roles/secretmanager.secretAccessor`)
+    to the application's service account. This role lets the Just-In-Time Access application read the secret:
+
+    ```
+    gcloud secrets add-iam-policy-binding jitaccess-smtp \
+      --member="serviceAccount:$SERVICE_ACCOUNT" \
+      --role="roles/secretmanager.secretAccessor"
+    ```
+
+1.  Look up the resource ID of the secret:
+
+    ```
+    gcloud secrets versions describe latest --secret jitaccess-smtp --format "value(name)"
+    ```
+    
+    Note the output, you'll need in a later step.
 
 ### Redeploy the application
 
@@ -136,13 +176,14 @@ You now update the configuration and redeploy the Just-in-Time Access applicatio
     ```
         SMTP_SENDER_ADDRESS: email_address
         SMTP_USERNAME: email_address
-        SMTP_PASSWORD: app_password
+        SMTP_SECRET: secret_path
     ```
 
     Replace the following:
 
     *   `email_address`: the email address of the Google Workspace user that you created previously, for example `jitaccess-notifications@example.org`
     *   `app_password`: the app password that you created previously
+    *   `secret_path`: the resource ID of the Secret Manager secret, for example `projects/PROJECT/secrets/jitaccess-smtp/versions/1`
 
     </details>
 
@@ -153,7 +194,7 @@ You now update the configuration and redeploy the Just-in-Time Access applicatio
         SMTP_HOST: smtp.office365.com
         SMTP_SENDER_ADDRESS: email_address
         SMTP_USERNAME: email_address
-        SMTP_PASSWORD: password
+        SMTP_SECRET: secret_path
     ```
 
     Replace the following:
@@ -161,7 +202,7 @@ You now update the configuration and redeploy the Just-in-Time Access applicatio
     *   `server`: the server name to use for SMTP
     *   `email_address`: the email address of the Microsoft 365 user that you created previously, 
         for example `jitaccess-notifications@example.org`
-    *   `password`: the password of the Microsoft 365 user
+    *   `secret_path`: the resource ID of the Secret Manager secret, for example `projects/PROJECT/secrets/jitaccess-smtp/versions/1`
     </details>
 
     <details>
@@ -171,7 +212,7 @@ You now update the configuration and redeploy the Just-in-Time Access applicatio
         SMTP_HOST: server
         SMTP_SENDER_ADDRESS: email_address
         SMTP_USERNAME: email_address
-        SMTP_PASSWORD: password
+        SMTP_SECRET: secret_path
     ```
 
     Replace the following:
@@ -179,7 +220,7 @@ You now update the configuration and redeploy the Just-in-Time Access applicatio
     *   `server`: the server name to use for SMTP
     *   `email_address`: the email address of the Google Workspace user that you created previously, 
         for example `jitaccess-notifications@example.org`
-    *   `password`: the password for SMTP authentication
+    *   `secret_path`: the resource ID of the Secret Manager secret, for example `projects/PROJECT/secrets/jitaccess-smtp/versions/1`
 
     For additional configuration options, see [Configuration](https://github.com/GoogleCloudPlatform/jit-access/wiki/Configuration).
     

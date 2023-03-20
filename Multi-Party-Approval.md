@@ -47,7 +47,7 @@ The approval process is driven by email, as illustrated by the following example
 ## Activation tokens
 
 The Just-in-Time Access application doesn't maintain a database of approval requests and their state.
-Instead, the application uses _activation tokens_ pass information about approval requests between parties.
+Instead, the application uses _activation tokens_ to pass information about approval requests between parties.
 
 Activation tokens are JSON Web Tokens (JWTs) that encode all information about an activation request, including:
 
