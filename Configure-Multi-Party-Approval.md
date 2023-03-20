@@ -116,6 +116,12 @@ You can let the Just-In-Time Access application send email through Microsoft 365
 
 You now create a secret in [Secrets Manager](https://cloud.google.com/secret-manager/docs) to store the SMTP password:
 
+1.  Enable the Secret Manager API:
+
+    ```
+    gcloud services enable secretmanager.googleapis.com
+    ```
+
 1.  Create a new secret:
 
     ```
