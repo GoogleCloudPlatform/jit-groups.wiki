@@ -194,12 +194,23 @@ The Just-In-Time Access application supports the following environment variables
     <td>1.2</td>
   </tr>
   <tr>
+    <td><code>SMTP_SECRET</code></td>
+    <td>
+        <p>Path to a Secrets Manager secret that contains the password for SMTP authentication. You can use this option as an alternative to <code>SMTP_PASSWORD</code>.</p>
+        <p>The path must be in the format <code>projects/PROJECTID/secrets/SECRETID/versions/latest</code>.</p>
+        <p>If you're using Gmail to deliver emails, this must be an <a href="https://support.google.com/accounts/answer/185833?hl=en">app password</a>.</p>
+    </td>
+    <td>Optional</td>
+    <td></td>
+    <td>1.4</td>
+  </tr>
+  <tr>
     <td><code>SMTP_OPTIONS</code></td>
     <td>
         <p>
             Comma-separated list of additional <a href="https://javaee.github.io/javamail/docs/api/com/sun/mail/smtp/package-summary.html">JavaMail</a>
             options for delivering email. For example:
-            <code>mail.smtp.connectiontimeout=60000,mail.smtp.writetimeout=30000</code>
+            <code>mail.smtp.connectiontimeout=60000, mail.smtp.writetimeout=30000</code>
         </p>
         <p>For most mail servers, no additional options are required.</p>
     </td>
