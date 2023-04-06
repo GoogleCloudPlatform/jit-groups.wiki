@@ -114,10 +114,26 @@ The Just-In-Time Access application supports the following environment variables
   </tr>
   <tr>
     <td>
+        <code>ACTIVATION_REQUEST_MIN_REVIEWERS</code>
+    </td>
+    <td>
+        <p>Minimum number of reviewers for approval requests.</p>
+        <p>
+        If you set this to a value larger than <code>1</code>, users need to select
+        multiple peers when requesting approval, but obtaining approval from
+        a single reviewer is still suffiient to activate access.
+      </p>
+    </td>
+    <td>Required for MPA</td>
+    <td><code>1</code></td>
+    <td>1.4</td>
+  </tr>
+  <tr>
+    <td>
         <code>ACTIVATION_REQUEST_MAX_REVIEWERS</code>
     </td>
     <td>
-        <p>Maximum number of peers that users can select as reviewer.</p>
+        <p>Maximum number of reviewers for approval requests.</p>
     </td>
     <td>Required for MPA</td>
     <td><code>10</code></td>
@@ -197,7 +213,7 @@ The Just-In-Time Access application supports the following environment variables
     <td><code>SMTP_SECRET</code></td>
     <td>
         <p>Path to a Secrets Manager secret that contains the password for SMTP authentication. You can use this option as an alternative to <code>SMTP_PASSWORD</code>.</p>
-        <p>The path must be in the format <code>projects/PROJECTID/secrets/SECRETID/versions/latest</code>.</p>
+        <p>The path must be in the format <code>projects/PROJECTID/secrets/ SECRETID/versions/latest</code>.</p>
         <p>If you're using Gmail to deliver emails, this must be an <a href="https://support.google.com/accounts/answer/185833?hl=en">app password</a>.</p>
     </td>
     <td>Optional</td>
