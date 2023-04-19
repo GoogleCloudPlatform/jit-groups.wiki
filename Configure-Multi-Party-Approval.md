@@ -29,15 +29,27 @@ To let the application sign tokens using its service account, do the following:
 1.  Grant the **Service Account Token Creator** role (`roles/iam.serviceAccountTokenCreator`)
     to the application's service account. This role lets the Just-In-Time Access application use 
     the service account to sign and verify activation tokens.
-     
-    ```
+    
+<details>
+<summary><b>App Engine</b></summary>
+
     APPENGINE_VERSION=$(gcloud app versions list --service default --hide-no-traffic --format "value(version.id)")
     SERVICE_ACCOUNT=$(gcloud app versions describe $APPENGINE_VERSION --service default --format "value(serviceAccount)")
 
     gcloud iam service-accounts add-iam-policy-binding $SERVICE_ACCOUNT \
         --member "serviceAccount:$SERVICE_ACCOUNT" \
         --role "roles/iam.serviceAccountTokenCreator"
-    ```
+</details>
+
+<details>
+<summary><b>Cloud Run</b></summary>
+
+    SERVICE_ACCOUNT=$(gcloud run services describe jitaccess --format "value(spec.template.spec.serviceAccountName)")
+
+    gcloud iam service-accounts add-iam-policy-binding $SERVICE_ACCOUNT \
+        --member "serviceAccount:$SERVICE_ACCOUNT" \
+        --role "roles/iam.serviceAccountTokenCreator"
+</details>
 
 ## Configure SMTP
 
