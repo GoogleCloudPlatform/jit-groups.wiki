@@ -270,7 +270,7 @@ You now update the configuration and redeploy the Just-in-Time Access applicatio
         docker build -t gcr.io/$PROJECT_ID/jitaccess:latest .
         docker push gcr.io/$PROJECT_ID/jitaccess:latest
 
-        IMAGE=$(docker inspect --format='&#123;{index .RepoDigests 0}}'  gcr.io/$PROJECT_ID/jitaccess)
+        IMAGE=$(docker inspect --format='{{index .RepoDigests 0}}'  gcr.io/$PROJECT_ID/jitaccess)
         sed -i "s|image:.*|image: $IMAGE|g" app.yaml
 
         gcloud run services replace app.yaml
