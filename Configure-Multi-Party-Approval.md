@@ -30,26 +30,26 @@ To let the application sign tokens using its service account, do the following:
     to the application's service account. This role lets the Just-In-Time Access application use 
     the service account to sign and verify activation tokens.
     
-<details>
-<summary><b>App Engine</b></summary>
+    <details>
+    <summary><b>App Engine</b></summary>
 
-    APPENGINE_VERSION=$(gcloud app versions list --service default --hide-no-traffic --format "value(version.id)")
-    SERVICE_ACCOUNT=$(gcloud app versions describe $APPENGINE_VERSION --service default --format "value(serviceAccount)")
+        APPENGINE_VERSION=$(gcloud app versions list --service default --hide-no-traffic --format "value(version.id)")
+        SERVICE_ACCOUNT=$(gcloud app versions describe $APPENGINE_VERSION --service default --format "value(serviceAccount)")
 
-    gcloud iam service-accounts add-iam-policy-binding $SERVICE_ACCOUNT \
-        --member "serviceAccount:$SERVICE_ACCOUNT" \
-        --role "roles/iam.serviceAccountTokenCreator"
-</details>
+        gcloud iam service-accounts add-iam-policy-binding $SERVICE_ACCOUNT \
+            --member "serviceAccount:$SERVICE_ACCOUNT" \
+            --role "roles/iam.serviceAccountTokenCreator"
+    </details>
 
-<details>
-<summary><b>Cloud Run</b></summary>
+    <details>
+    <summary><b>Cloud Run</b></summary>
 
-    SERVICE_ACCOUNT=$(gcloud run services describe jitaccess --format "value(spec.template.spec.serviceAccountName)")
+        SERVICE_ACCOUNT=$(gcloud run services describe jitaccess --format "value(spec.template.spec.serviceAccountName)")
 
-    gcloud iam service-accounts add-iam-policy-binding $SERVICE_ACCOUNT \
-        --member "serviceAccount:$SERVICE_ACCOUNT" \
-        --role "roles/iam.serviceAccountTokenCreator"
-</details>
+        gcloud iam service-accounts add-iam-policy-binding $SERVICE_ACCOUNT \
+            --member "serviceAccount:$SERVICE_ACCOUNT" \
+            --role "roles/iam.serviceAccountTokenCreator"
+    </details>
 
 ## Configure SMTP
 
@@ -179,12 +179,20 @@ You now update the configuration and redeploy the Just-in-Time Access applicatio
 
 1.  Download the configuration file that you used previously to deploy the application and save it to a file app.yaml:
 
-    ```
-    APPENGINE_VERSION=$(gcloud app versions list --service default --hide-no-traffic --format "value(version.id)")
-    APPENGINE_APPYAML_URL=$(gcloud app versions describe $APPENGINE_VERSION --service default --format "value(deployment.files.'app.yaml'.sourceUrl)")
+    <details>
+    <summary><b>App Engine</b></summary>
+
+        APPENGINE_VERSION=$(gcloud app versions list --service default --hide-no-traffic --format "value(version.id)")
+        APPENGINE_APPYAML_URL=$(gcloud app versions describe $APPENGINE_VERSION --service default --format "value(deployment.files.'app.yaml'.sourceUrl)")
     
-    curl -H "Authorization: Bearer $(gcloud auth print-access-token)" $APPENGINE_APPYAML_URL -o app.yaml
-    ```
+        curl -H "Authorization: Bearer $(gcloud auth print-access-token)" $APPENGINE_APPYAML_URL -o app.yaml
+    </details>
+
+    <details>
+    <summary><b>Cloud Run</b></summary>
+
+        gcloud run services describe jitaccess --format yaml > app.yaml
+    </details>
 
 1.  Open the file `app.yaml` in an editor and add the following configuration options:
 
