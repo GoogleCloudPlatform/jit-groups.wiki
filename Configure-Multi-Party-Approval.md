@@ -256,6 +256,22 @@ You now update the configuration and redeploy the Just-in-Time Access applicatio
 
 1. Deploy the application with the updated configuration:
 
-    ```
-    gcloud app deploy --appyaml app.yaml
-    ```
+    <details>
+    <summary><b>App Engine</b></summary>
+
+        gcloud app deploy --appyaml app.yaml
+    </details>
+
+    <details>
+    <summary><b>Cloud Run</b></summary>
+
+        PROJECT_ID=$(gcloud config get-value core/project)
+
+        docker build -t gcr.io/$PROJECT_ID/jitaccess:latest .
+        docker push gcr.io/$PROJECT_ID/jitaccess:latest
+
+        IMAGE=$(docker inspect --format='&#123;{index .RepoDigests 0}}'  gcr.io/$PROJECT_ID/jitaccess)
+        sed -i "s|image:.*|image: $IMAGE|g" app.yaml
+
+        gcloud run services replace app.yaml
+    </details
