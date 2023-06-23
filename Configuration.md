@@ -32,6 +32,13 @@ The Just-In-Time Access application supports the following environment variables
                     folder as scope, JIT Access analyzes the IAM policies of this folder and all its sub-folders and projects
                     to determine eligible access, but ignores IAM policies inherited from the organization node.
                 </li>
+                <li>
+                    The types of <a href='https://cloud.google.com/iam/docs/creating-custom-roles'>custom roles</a> that you 
+                    can use to grant just-in-time access (as an alternative to predefined roles):
+                    If you set the resource scope to a folder or project, then
+                    you can use custom roles that have been defined in the respective project. If you set the scope to the entire organization,
+                    you can use all custom roles, including custom roles that have been defined at the organization level.
+                </li>
             </ul>
         </p>
         <p>You can use one of the following values:</p>
