@@ -157,7 +157,7 @@ The Just-In-Time Access application supports the following environment variables
     <td><code>SMTP_HOST</code></td>
     <td><p>SMTP server to use for delivering notifications.</p></td>
     <td>Required for MPA</td>
-    <td><code>smtp.gmail.com</code></td>
+    <td><code>smtp.gmail&#8203.com</code></td>
     <td>1.2</td>
   </tr>
   <tr>
