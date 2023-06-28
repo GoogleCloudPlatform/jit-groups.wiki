@@ -13,7 +13,7 @@ The Just-In-Time Access application supports the following environment variables
     <th>Available since</th>
   </tr>
   <tr>
-    <td colspan="4"><b>Basic configuration</b></td>
+    <td colspan="5"><b>Basic configuration</b></td>
   </tr>
     <td>
         <code>RESOURCE_SCOPE</code>
@@ -101,7 +101,18 @@ The Just-In-Time Access application supports the following environment variables
     <td>1.0</td>
   </tr>
   <tr>
-    <td colspan="4"><b>Multi-party approval</b> (MPA)</td>
+    <td>
+        <code>ACTIVATION_REQUEST_MAX_ROLES</code>
+    </td>
+    <td>
+        <p>Maximum number of roles that users can activate in a single request.</p>
+    </td>
+    <td>Required</td>
+    <td><code>10</code></td>
+    <td>1.5</td>
+  </tr>
+  <tr>
+    <td colspan="5"><b>Multi-party approval</b> (MPA)</td>
   </tr>
   <tr>
     <td>
