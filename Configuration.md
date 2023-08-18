@@ -109,7 +109,7 @@ The Just-In-Time Access application supports the following environment variables
     </td>
     <td>Required</td>
     <td><code>10</code></td>
-    <td>1.5</td>
+    <td>1.4.1</td>
   </tr>
   <tr>
     <td colspan="5"><b>Multi-party approval</b> (MPA)</td>
