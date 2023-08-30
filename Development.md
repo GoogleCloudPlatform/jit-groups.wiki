@@ -5,7 +5,7 @@ JIT Access is a standalone Java application that's based on [Quarkus](https://qu
 
 To build and run the application locally, you need:
 
-* OpenJDK 11 or later
+* JDK 17 or later
 * [Apache Maven](https://maven.apache.org/download.cgi)
 
 Make sure both `java` and `mvn` are available in your `PATH`.
