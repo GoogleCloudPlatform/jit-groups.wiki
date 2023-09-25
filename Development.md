@@ -57,7 +57,7 @@ To run the JUnit tests, do the following:
   role on the service account so that you can impersonate it.
 * Create a service account `temporary-access@` in your development project and grant yourself the `Token Account Creator`
   role on the service account so that you can impersonate it.
-* Create a file `sourcs/test.properties` with the following content:
+* Create a file `sources/test.properties` with the following content:
   ```
   test.project = PROJECT_ID 
   ```
