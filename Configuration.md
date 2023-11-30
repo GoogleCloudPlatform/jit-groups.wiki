@@ -267,4 +267,40 @@ The Just-In-Time Access application supports the following environment variables
     <td></td>
     <td>1.2</td>
   </tr>
+  <tr>
+    <td colspan="5"><b>Backend HTTP settings</b> (MPA)</td>
+  </tr>
+  <tr>
+    <td>
+        <code>BACKEND_CONNECT_TIMEOUT</code>
+    </td>
+    <td>
+        <p>Connection timeout for Google API requests, in seconds.</p>
+    </td>
+    <td>Optional</td>
+    <td><code>5</code></td>
+    <td>1.4.2</td>
+  </tr>
+  <tr>
+    <td>
+        <code>BACKEND_READ_TIMEOUT</code>
+    </td>
+    <td>
+        <p>Read timeout for Google API requests, in seconds.</p>
+    </td>
+    <td>Optional</td>
+    <td><code>20</code></td>
+    <td>1.4.2</td>
+  </tr>
+  <tr>
+    <td>
+        <code>BACKEND_WRITE_TIMEOUT</code>
+    </td>
+    <td>
+        <p>Write timeout for Google API requests, in seconds.</p>
+    </td>
+    <td>Optional</td>
+    <td><code>5</code></td>
+    <td>1.4.2</td>
+  </tr>
 </table>
