@@ -111,6 +111,21 @@ The Just-In-Time Access application supports the following environment variables
     <td><code>10</code></td>
     <td>1.4.1</td>
   </tr>
+
+  <tr>
+    <td>
+        <code>AVAILABLE_PROJECTS_QUERY</code>
+    </td>
+    <td>
+        <p>Query to use for project auto-completer.</p>
+        <p>When not configured, the application uses the Policy Analyzer API to determine the list of projects shown in the project auto-completer. The auto-completer only lists projects that the user has eligible access to.<p>
+        <p>When you configure this variable, the application instead performs a <a href='https://cloud.google.com/resource-manager/reference/rest/v3/projects/search'>search</a> to determine the list of projects. This method is faster, but can lead to unintended information disclosure where users are suggested projects they don't have access to.<p>
+        <p>Set this variable to any query supported by <a href='https://cloud.google.com/resource-manager/reference/rest/v3/projects/search'><code>projects.search</code></a>, for example <code>state=ACTIVE</code> and grant the service account the <i>Browser<i> role (or an equivalent role that includes the <code>resourcemanager.projects.get</code> permission) on relevant projects.</p> 
+    </td>
+    <td>Optional</td>
+    <td></td>
+    <td>1.4.2</td>
+  </tr>
   <tr>
     <td colspan="5"><b>Multi-party approval</b> (MPA)</td>
   </tr>
