@@ -6,7 +6,7 @@ This article describes how you can configure the Just-in-Time Access to publish 
 
 ## Create a Pub/Sub topic
 
-Create a Pub/Sub topic that JIT Access can publish messages to. The topic must be in the same project as the JIT Access application.
+Create a Pub/Sub topic that JIT Access can publish messages to. The topic must reside in the same project as the JIT Access application.
 
 1.  Set an environment variable to contain your project ID:
 
@@ -44,6 +44,62 @@ Create a Pub/Sub topic that JIT Access can publish messages to. The topic must b
       --role="roles/pubsub.publisher"
     ```
 
-   Replace <code>TOPIC</code> with the name of the topic you created previously.
-
 ## Configure JIT Access
+
+You now update the configuration and redeploy the Just-in-Time Access application:
+
+1.  Clone the GitHub repository and switch to the `latest` branch:
+
+    ```
+    git clone https://github.com/GoogleCloudPlatform/jit-access.git
+    cd jit-access/sources
+    git checkout latest
+    ```
+
+1.  Download the configuration file that you used previously to deploy the application and save it to a file app.yaml:
+
+    <details>
+    <summary><b>App Engine</b></summary>
+
+        APPENGINE_VERSION=$(gcloud app versions list --service default --hide-no-traffic --format "value(version.id)")
+        APPENGINE_APPYAML_URL=$(gcloud app versions describe $APPENGINE_VERSION --service default --format "value(deployment.files.'app.yaml'.sourceUrl)")
+    
+        curl -H "Authorization: Bearer $(gcloud auth print-access-token)" $APPENGINE_APPYAML_URL -o app.yaml
+    </details>
+
+    <details>
+    <summary><b>Cloud Run</b></summary>
+
+        gcloud run services describe jitaccess --format yaml > app.yaml
+    </details>
+
+1.  Open the file `app.yaml` in an editor and add the following [configuration option](https://github.com/GoogleCloudPlatform/jit-access/wiki/Configuration):
+
+    ```
+    NOTIFICATION_TOPIC: topic
+    ```
+
+    Replace `topic` with the name of the Pub/Sub topic you created in a previous step.
+
+1. Deploy the application with the updated configuration:
+
+    <details>
+    <summary><b>App Engine</b></summary>
+
+        sed -i 's/java11/java17/g' app.yaml
+        gcloud app deploy --appyaml app.yaml
+    </details>
+
+    <details>
+    <summary><b>Cloud Run</b></summary>
+
+        PROJECT_ID=$(gcloud config get-value core/project)
+
+        docker build -t gcr.io/$PROJECT_ID/jitaccess:latest .
+        docker push gcr.io/$PROJECT_ID/jitaccess:latest
+
+        IMAGE=$(docker inspect --format='{{index .RepoDigests 0}}'  gcr.io/$PROJECT_ID/jitaccess)
+        sed -i "s|image:.*|image: $IMAGE|g" app.yaml
+
+        gcloud run services replace app.yaml
+    </details
