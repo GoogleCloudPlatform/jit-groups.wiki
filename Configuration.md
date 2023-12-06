@@ -124,7 +124,7 @@ The Just-In-Time Access application supports the following environment variables
     </td>
     <td>Optional</td>
     <td></td>
-    <td>1.4.2</td>
+    <td>1.5</td>
   </tr>
   <tr>
     <td colspan="5"><b>Multi-party approval</b> (MPA)</td>
@@ -279,7 +279,7 @@ The Just-In-Time Access application supports the following environment variables
     </td>
     <td>Optional</td>
     <td><code>5</code></td>
-    <td>1.4.2</td>
+    <td>1.5</td>
   </tr>
   <tr>
     <td>
@@ -290,7 +290,7 @@ The Just-In-Time Access application supports the following environment variables
     </td>
     <td>Optional</td>
     <td><code>20</code></td>
-    <td>1.4.2</td>
+    <td>1.5</td>
   </tr>
   <tr>
     <td>
@@ -301,6 +301,6 @@ The Just-In-Time Access application supports the following environment variables
     </td>
     <td>Optional</td>
     <td><code>5</code></td>
-    <td>1.4.2</td>
+    <td>1.5</td>
   </tr>
 </table>
