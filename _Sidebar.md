@@ -2,6 +2,7 @@
 
 * [Overview](Home)
 * [Understanding multi-party approval](Multi-Party-Approval)
+* [Using Pub/Sub notifications](Pub-Sub-notifications)
 
 **How-to guides**
 
