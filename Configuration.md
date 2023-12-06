@@ -111,7 +111,6 @@ The Just-In-Time Access application supports the following environment variables
     <td><code>10</code></td>
     <td>1.4.1</td>
   </tr>
-
   <tr>
     <td>
         <code>AVAILABLE_PROJECTS_QUERY</code>
@@ -126,6 +125,7 @@ The Just-In-Time Access application supports the following environment variables
     <td></td>
     <td>1.5</td>
   </tr>
+  
   <tr>
     <td colspan="5"><b>Multi-party approval</b> (MPA)</td>
   </tr>
@@ -171,20 +171,6 @@ The Just-In-Time Access application supports the following environment variables
     <td>Required for MPA</td>
     <td><code>10</code></td>
     <td>1.4</td>
-  </tr>
-  <tr>
-    <td>
-        <code>NOTIFICATION_TIMEZONE</code>
-    </td>
-    <td>
-        <p>Timezone to use for dates in notification emails.</p>
-        <p>
-            The value must be a valid identifier from the IANA Time Zone Database (TZDB),
-            for example <code>Australia/Melbourne</code> or <code>Europe/Berlin</code>.</p>
-    </td>
-    <td>Required for MPA</td>
-    <td>UTC</td>
-    <td>1.2</td>
   </tr>
   <tr>
     <td><code>SMTP_HOST</code></td>
@@ -267,6 +253,46 @@ The Just-In-Time Access application supports the following environment variables
     <td></td>
     <td>1.2</td>
   </tr>
+  
+  <tr>
+    <td colspan="5"><b>Notification settings</b></td>
+  </tr>
+  <tr>
+    <td>
+        <code>NOTIFICATION_TIMEZONE</code>
+    </td>
+    <td>
+        <p>Timezone to use for dates in notification emails.</p>
+        <p>
+            The value must be a valid identifier from the IANA Time Zone Database (TZDB),
+            for example <code>Australia/Melbourne</code> or <code>Europe/Berlin</code>.
+        </p>
+    </td>
+    <td>Required for MPA</td>
+    <td>UTC</td>
+    <td>1.2</td>
+  </tr>
+  <tr>
+    <td>
+        <code>NOTIFICATION_TOPIC</code>
+    </td>
+    <td>
+        <p>Name of a <a href='https://cloud.google.com/pubsub/docs/create-topic'>Pub/Sub topic</a> to post notifications to, for example <code>jitaccess-events</code>.</p>
+        <p>
+            When you configure this variable, JIT Access posts a notification message to the Pub/Sub topic whenever
+            a user self-activates a role, requests MPA-approval for a role, or is granted MPA-approval. Other applications
+            can consume these messages to implement additional logic, such as posting to chat rooms or triggering additional workflows.
+        </p>
+        <p>
+            When you don't configure this variable, JIT Access doesn't post any Pub/Sub messages.
+        </p>
+        <p>The topic must be in the same project as the application.</p>
+    </td>
+    <td>Optional</td>
+    <td></td>
+    <td>1.5</td>
+  </tr>
+  
   <tr>
     <td colspan="5"><b>Backend HTTP settings</b> (MPA)</td>
   </tr>
