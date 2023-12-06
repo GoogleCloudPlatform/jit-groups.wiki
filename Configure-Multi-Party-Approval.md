@@ -259,6 +259,7 @@ You now update the configuration and redeploy the Just-in-Time Access applicatio
     <details>
     <summary><b>App Engine</b></summary>
 
+        sed -i 's/java11/java17/g' app.yaml
         gcloud app deploy --appyaml app.yaml
     </details>
 
