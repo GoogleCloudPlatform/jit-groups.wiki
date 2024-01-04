@@ -27,12 +27,9 @@ If you've used JIT Access prior to version 1.6, you're already using the **Polic
 
 To switch from the **AssetInventory** catalog to the **PolicyAnalyzer** catalog, do the following:
 
-1.  Open the file `app.yaml` in an editor and configure the following configuration options:
+1.  [Redeploy the application](https://cloud.devsite.corp.google.com/architecture/manage-just-in-time-privileged-access-to-project#upgrade_just-in-time_access) and apply the following changes to your `app.yaml` configuration file:
 
         RESOURCE_CATALOG=PolicyAnalyzer
-
-1.  [Redeploy the application](https://cloud.devsite.corp.google.com/architecture/manage-just-in-time-privileged-access-to-project#upgrade_just-in-time_access) with the updated configuration file.
-
 
 ## AssetInventory catalog
 
@@ -71,13 +68,10 @@ To switch from the **PolicyAnalyzer** catalog to the **AssetInventory** catalog,
             --role "roles/iam.securityAdmin" \
             --condition None
 
-1.  Open the configuration file `app.yaml` in an editor and configure the following configuration options:
+1.  [Redeploy the application](https://cloud.devsite.corp.google.com/architecture/manage-just-in-time-privileged-access-to-project#upgrade_just-in-time_access) and apply the following changes to your `app.yaml` configuration file:
 
         RESOURCE_CATALOG=AssetInventory
         RESOURCE_CUSTOMER_ID=customer-id
 
     Replace `customer-id` with the [customer ID of your Cloud Identity or Workspace account 🡥](https://support.google.com/a/answer/10070793).
-
-1.  [Redeploy the application](https://cloud.devsite.corp.google.com/architecture/manage-just-in-time-privileged-access-to-project#upgrade_just-in-time_access) with the updated configuration file.
-
 
