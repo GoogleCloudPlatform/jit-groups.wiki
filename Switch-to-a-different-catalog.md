@@ -31,7 +31,7 @@ To switch from the **AssetInventory** catalog to the **PolicyAnalyzer** catalog,
 
         RESOURCE_CATALOG=PolicyAnalyzer
 
-1.  Redeploy the application with the updated configuration file.
+1.  [Redeploy the application](https://cloud.devsite.corp.google.com/architecture/manage-just-in-time-privileged-access-to-project#upgrade_just-in-time_access) with the updated configuration file.
 
 
 ## AssetInventory catalog
@@ -62,5 +62,6 @@ To switch from the **PolicyAnalyzer** catalog to the **AssetInventory** catalog,
 
     Replace `customer-id` with the [customer ID of your Cloud Identity or Workspace account 🡥](https://support.google.com/a/answer/10070793).
 
-1.  Redeploy the application with the updated configuration file.
+1.  [Redeploy the application](https://cloud.devsite.corp.google.com/architecture/manage-just-in-time-privileged-access-to-project#upgrade_just-in-time_access) with the updated configuration file.
+
 
