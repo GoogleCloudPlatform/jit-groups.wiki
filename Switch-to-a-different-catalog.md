@@ -44,7 +44,7 @@ To switch from the **PolicyAnalyzer** catalog to the **AssetInventory** catalog,
 
         gcloud services enable admin.googleapis.com
         
-1.  Allow the application to create tokens using its service account by granting it the 
+1.  Allow the application's service account to create tokens using its service account by granting it the 
     **Service Account Token Creator role** (`roles/iam.serviceAccountTokenCreator`):
 
         SERVICE_ACCOUNT=app-service-account
@@ -54,7 +54,23 @@ To switch from the **PolicyAnalyzer** catalog to the **AssetInventory** catalog,
             
     Replace `app-service-account` with the email address of the 
     [application's service account 🡥](https://cloud.google.com/architecture/manage-just-in-time-privileged-access-to-project#configure-your-google-cloud-project).
-    
+
+1.  Update the IAM policy of the project, folder, or organization that you manage using Just-in-Time Access:
+
+    * Grant the application's service account the **Project IAM Admin role** (`roles/resourcemanager.projectIamAdmin`)
+    * Remove the existing binding for the **Security Admin role** (`roles/iam.securityAdmin`) role
+
+    For example:
+
+        gcloud organizations add-iam-policy-binding organizations/org-id \
+            --member "serviceAccount:$SERVICE_ACCOUNT" \
+            --role "roles/resourcemanager.projectIamAdmin" \
+            --condition None
+        gcloud organizations remove-iam-policy-binding organizations/org-id \
+            --member "serviceAccount:$SERVICE_ACCOUNT" \
+            --role "roles/iam.securityAdmin" \
+            --condition None
+
 1.  Open the configuration file `app.yaml` in an editor and configure the following configuration options:
 
         RESOURCE_CATALOG=AssetInventory
