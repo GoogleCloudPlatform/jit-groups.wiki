@@ -15,6 +15,7 @@ The Just-In-Time Access application supports the following environment variables
   <tr>
     <td colspan="5"><b>Basic configuration</b></td>
   </tr>
+  <tr>
     <td>
         <code>RESOURCE_SCOPE</code>
     </td>
@@ -63,7 +64,33 @@ The Just-In-Time Access application supports the following environment variables
   </tr>
   <tr>
     <td>
+        <code>RESOURCE_CATALOG</code>
+    </td>
+    <td>
+        <p>Approach and API to use for finding eligible role bindings.</p>
+        <p>For more information about catalogs, see 
+        <a href='https://github.com/GoogleCloudPlatform/jit-access/wiki/Switch-to-a-different-catalog'>Switch to a different catalog</a>.</p>
+    </td>
+    <td>Required</td>
+    <td><code>PolicyAnalyzer</code></td>
+    <td>1.6</td>
+  </tr>
+  <tr>
+    <td>
+        <code>RESOURCE_CUSTOMER_ID</code>
+    </td>
+    <td>
+       <p>Customer ID of your Cloud Identity or Workspace account</p>
+       <p>For more information about how to find this ID, see <a href='https://support.google.com/a/answer/10070793'>Find your customer ID</a>.</p>
+    </td>
+    <td>Required for the <tt>AssetInventory</tt> catalog</td>
+    <td></td>
+    <td>1.6</td>
+  </tr>
+  <tr>
+    <td>
         <code>ACTIVATION_TIMEOUT</code>,
+        <br><br>Deprecated:<br>
         <code>ELEVATION_DURATION</code>
     </td>
     <td>
