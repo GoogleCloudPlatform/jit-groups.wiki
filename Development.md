@@ -1,3 +1,7 @@
+| <br>:memo: This Wiki page has moved.<br><br> For the latest content, see [Set up a development environment](https://googlecloudplatform.github.io/jit-access/development-environment/) on the IAP JIT Access documentation page.<br><br>|
+| --- |
+
+
 JIT Access is a standalone Java application that's based on [Quarkus](https://quarkus.io/) and designed to run in the
 [App Engine Java 17 Standard Environment](https://cloud.google.com/appengine/docs/standard/java-gen2/runtime) or on Cloud Run.
 
