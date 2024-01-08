@@ -1,3 +1,6 @@
+| <br>:memo: This Wiki page has moved.<br><br> For the latest content, see [Configure multi party approval](https://googlecloudplatform.github.io/jit-access/configure-multi-party-approval/) on the IAP JIT Access documentation page.<br><br>|
+| --- |
+
 
 This article describes how you can configure the Just-in-Time Access application to support 
 [multi-party approval](Multi-Party-Approval).
