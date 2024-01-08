@@ -1,3 +1,7 @@
+| <br>:memo: This Wiki page has moved.<br><br> For the latest content, see [Configuration options](https://googlecloudplatform.github.io/jit-access/configuration-options/) on the IAP JIT Access documentation page.<br><br>|
+| --- |
+
+
 You can customize the behavior of the Just-In-Time Access application by editing the `env_variables` section of the
 [`app.yaml` configuration file](https://cloud.google.com/appengine/docs/standard/java-gen2/config/appref) and
 redeploying the application.
