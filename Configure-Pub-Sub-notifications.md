@@ -1,3 +1,7 @@
+| <br>:memo: This Wiki page has moved.<br><br> For the latest content, see [Configure notifications](https://googlecloudplatform.github.io/jit-access/configure-pubsub-notifications/) on the IAP JIT Access documentation page.<br><br>|
+| --- |
+
+
 This article describes how you can configure the Just-in-Time Access to publish notifications to a [Pub/Sub topic](https://cloud.google.com/pubsub/docs/create-topic) when one of the following events occur:
 
 1. A user activates a role binding that permits self-approval
