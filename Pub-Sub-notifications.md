@@ -1,3 +1,7 @@
+| <br>:memo: This Wiki page has moved.<br><br> For the latest content, see [Notifications](https://googlecloudplatform.github.io/jit-access/pubsub-notifications/) on the IAP JIT Access documentation page.<br><br>|
+| --- |
+
+
 You can configure JIT Access to publish notification messages to Pub/Sub when certain events occur. Other applications can consume these messages to implement additional logic, such as posting to chat rooms or triggering additional workflows.
 
 JIT Access currently supports the following notifications.
