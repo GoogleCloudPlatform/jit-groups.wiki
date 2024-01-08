@@ -1,3 +1,7 @@
+| <br>:memo: This Wiki page has moved.<br><br> For the latest content, see [Overview](https://googlecloudplatform.github.io/jit-access/) on the IAP JIT Access documentation page.<br><br>|
+| --- |
+
+
 # Just-In-Time Access
 
 Just-In-Time Access is an open source application that lets you implement just-in-time privileged access to Google Cloud resources. 
