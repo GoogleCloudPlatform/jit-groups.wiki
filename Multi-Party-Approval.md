@@ -1,3 +1,7 @@
+| <br>:memo: This Wiki page has moved.<br><br> For the latest content, see [Multi-party approval](https://googlecloudplatform.github.io/jit-access/multi-party-approval/) on the IAP JIT Access documentation page.<br><br>|
+| --- |
+
+
 Multi-party approval (MPA) is an optional feature that lets you demand that users solicit approval from a peer before
 they can activate certain roles. Multi-party approval is a complement to just-in-time self-approval and differs in the following ways:
 
