@@ -1,4 +1,4 @@
-| <br>:memo: This Wiki page has moved.<br><br> For the latest content, see [Access VPC service perimeters](https://googlecloudplatform.github.io/jit-access/configure-vpcsc/) on the IAP JIT Access documentation page.<br><br>|
+| <br>:memo: This Wiki page has moved.<br><br> For the latest content, see [Access VPC service perimeters](https://googlecloudplatform.github.io/jit-groups/configure-vpcsc/) on the IAP JIT Access documentation page.<br><br>|
 | --- |
 
 The Just-in-Time Access application uses the [Google Cloud Resource Manager 🡥](https://cloud.google.com/resource-manager/reference/rest) API to grant access to projects. If a project is part of a [VPC service perimeter 🡥](https://cloud.google.com/vpc-service-controls/docs/service-perimeters) that restricts access to the _Google Cloud Resource Manager API_, then the application might be unable to grant users access to that project.

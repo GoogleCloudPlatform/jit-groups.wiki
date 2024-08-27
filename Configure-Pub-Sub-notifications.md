@@ -1,4 +1,4 @@
-| <br>:memo: This Wiki page has moved.<br><br> For the latest content, see [Configure notifications](https://googlecloudplatform.github.io/jit-access/configure-pubsub-notifications/) on the IAP JIT Access documentation page.<br><br>|
+| <br>:memo: This Wiki page has moved.<br><br> For the latest content, see [Configure notifications](https://googlecloudplatform.github.io/jit-groups/configure-pubsub-notifications/) on the IAP JIT Access documentation page.<br><br>|
 | --- |
 
 

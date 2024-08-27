@@ -1,4 +1,4 @@
-| <br>:memo: This Wiki page has moved.<br><br> For the latest content, see [Multi-party approval](https://googlecloudplatform.github.io/jit-access/multi-party-approval/) on the IAP JIT Access documentation page.<br><br>|
+| <br>:memo: This Wiki page has moved.<br><br> For the latest content, see [Multi-party approval](https://googlecloudplatform.github.io/jit-groups/multi-party-approval/) on the IAP JIT Access documentation page.<br><br>|
 | --- |
 
 
